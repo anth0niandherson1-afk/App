@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Limpieza</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+    <!-- PORTADA INTERACTIVA (PANTALLA DE BIENVENIDA) -->
+    <div id="pantalla-portada" class="welcome-screen">
+        <div class="glass-card welcome-card animate-fade-in">
+            <div class="welcome-icon">
+                <i class="fas fa-shield-heart tech-glow-cyan"></i>
+            </div>
+            <h1 class="neon-text-cyan">CONTROL DE LIMPIEZA</h1>
+            <p class="welcome-subtitle">Taller de Cómputo Limpio, Equitativo y Eficiente</p>
+            
+            <div class="problem-box">
+                <p><strong><i class="fas fa-exclamation-triangle text-pink"></i> Problema:</strong> Suciedad y desorden en equipos y escritorios tras clases.</p>
+                <p><strong><i class="fas fa-lightbulb text-yellow"></i> Solución:</strong> Asignación inteligente de 2 alumnos por rol sin repeticiones.</p>
+            </div>
+
+            <button id="btn-ingresar" class="btn-neon btn-cyan">
+                <i class="fas fa-sign-in-alt"></i> INGRESAR AL PANEL
+            </button>
+        </div>
+    </div>
+
+    <!-- PANEL PRINCIPAL DE LA APLICACIÓN -->
+    <div id="app-principal" class="app-container hidden">
+        
+        <!-- ENCABEZADO -->
+        <header class="main-header glass-card border-cyan">
+            <div class="logo-area">
+                <i class="fas fa-laptop-code header-icon tech-glow-cyan"></i>
+                <div>
+                    <h2>PANEL DE CONTROL</h2>
+                    <p>Gestión Automatizada (2 Alumnos por Rol)</p>
+                </div>
+            </div>
+            
+            <div class="calendar-area">
+                <label for="select-fecha"><i class="fas fa-calendar-day text-cyan"></i> Seleccionar Martes:</label>
+                <select id="select-fecha" class="input-dark"></select>
+            </div>
+
+            <div class="actions-area">
+                <button id="btn-repartir" class="btn-neon btn-pink">
+                    <i class="fas fa-dice"></i> SORTEAR
+                </button>
+                <button id="btn-reiniciar-dia" class="btn-neon btn-orange">
+                    <i class="fas fa-undo"></i> REINICIAR DÍA
+                </button>
+                <button id="btn-descargar" class="btn-neon btn-yellow">
+                    <i class="fas fa-download"></i> EXPORTAR
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD DE TRES SECCIONES -->
+        <div class="dashboard-layout">
+            
+            <!-- COLUMNA IZQUIERDA: HISTORIAL Y ESTADÍSTICAS -->
+            <aside class="sidebar-left">
+                <div class="glass-card panel-sidebar">
+                    <h3><i class="fas fa-history text-cyan"></i> Historial Semanal</h3>
+                    <div id="lista-historial-permanente" class="historial-list"></div>
+                </div>
+
+                <div class="glass-card panel-sidebar">
+                    <h3><i class="fas fa-chart-bar text-pink"></i> Estadísticas Globales</h3>
+                    <div id="panel-stats" class="stats-container"></div>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO CENTRAL: LOS 3 ROLES DE LIMPIEZA -->
+            <main class="main-content">
+                
+                <!-- ROL 1 -->
+                <div class="zone-card border-cyan glass-card">
+                    <div class="zone-header text-cyan">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>Rol 1: Revisar Carpetas (2)</h3>
+                    </div>
+                    <p class="zone-desc">Verificar el orden de los archivos de trabajo, apagar monitores y alinear los teclados.</p>
+                    <ul id="grupo-carpetas" class="student-list list-cyan"></ul>
+                </div>
+
+                <!-- ROL 2 -->
+                <div class="zone-card border-pink glass-card">
+                    <div class="zone-header text-pink">
+                        <i class="fas fa-broom"></i>
+                        <h3>Rol 2: Limpiar Aula (2)</h3>
+                    </div>
+                    <p class="zone-desc">Limpiar el polvo de las mesas de trabajo y recoger cualquier residuo o papel del piso.</p>
+                    <ul id="grupo-limpiar" class="student-list list-pink"></ul>
+                </div>
+
+                <!-- ROL 3 -->
+                <div class="zone-card border-yellow glass-card">
+                    <div class="zone-header text-yellow">
+                        <i class="fas fa-bucket"></i>
+                        <h3>Rol 3: Trapear Aula (2)</h3>
+                    </div>
+                    <p class="zone-desc">Humedecer el piso del taller, pasar el trapeador y dejar las ventanas ventilando el aula.</p>
+                    <ul id="grupo-trapear" class="student-list list-yellow"></ul>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- LISTA TOTAL DE ESTUDIANTES REGISTRADOS -->
+        <footer class="main-footer glass-card">
+            <h3><i class="fas fa-users text-cyan"></i> Estudiantes Registrados (17)</h3>
+            <div id="lista-total" class="tags-container"></div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
